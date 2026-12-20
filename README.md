@@ -1,7 +1,5 @@
 # CKx Portfolio
 
-**Live site:** https://lightningck.github.io/
-
 ## Pages
 
 - **Main page** (https://lightningck.github.io/)

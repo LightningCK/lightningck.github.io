@@ -212,6 +212,24 @@
     search.focus();
   });
 
+  /* ---------- Only one question open at a time ----------
+     Details that share a name close each other (built into the browser) */
+  items.forEach(function (item) {
+    const details = item.querySelector('details');
+    details.name = 'faq';
+
+    // Closing a long answer above can push this question off the top: bring it back
+    details.addEventListener('toggle', function () {
+      if (!details.open) return;
+      setTimeout(function () {
+        const navHeight = document.getElementById('site-header').offsetHeight;
+        if (details.open && item.getBoundingClientRect().top < navHeight) {
+          item.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      }, 420); // after the open/close animation
+    });
+  });
+
   /* ---------- Open a question from the URL (#q3) ---------- */
   function openFromHash() {
     const target = location.hash && document.getElementById(location.hash.slice(1));
