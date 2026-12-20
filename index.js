@@ -1,5 +1,7 @@
 /* =========================================================
-   CKx Portfolio — script.js
+   CKx Portfolio — index.js
+   Main page script, also loaded by every subpage for the shared
+   parts (each part checks its elements exist first).
    Vanilla JS: nav state, mobile menu, smooth scroll,
    active links, scroll reveal, wavy headline, skill hover letters, copy-to-clipboard.
    ========================================================= */
@@ -55,6 +57,37 @@
       navToggle.focus();
     }
   });
+
+  /* ---------- Nav dropdown (main page: Portfolio + Interview) ---------- */
+  const navDrop = document.querySelector('[data-nav-drop]');
+  if (navDrop) {
+    const dropButton = navDrop.querySelector('button');
+    const setDrop = function (open) {
+      dropButton.setAttribute('aria-expanded', String(open));
+      navDrop.classList.toggle('is-open', open);
+      // Small phones: scroll the menu so both pages are in view
+      if (open && navMenu.classList.contains('is-open')) {
+        navDrop.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    };
+
+    dropButton.addEventListener('click', function () {
+      setDrop(!navDrop.classList.contains('is-open'));
+    });
+    // Close on an outside click, when keyboard focus leaves, or with Esc
+    document.addEventListener('click', function (e) {
+      if (!navDrop.contains(e.target)) setDrop(false);
+    });
+    navDrop.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !navDrop.contains(e.relatedTarget)) setDrop(false);
+    });
+    navDrop.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !navDrop.classList.contains('is-open')) return;
+      e.stopPropagation(); // on phones, keep the menu behind it open
+      setDrop(false);
+      dropButton.focus();
+    });
+  }
 
   // Close the overlay if the window grows past the mobile breakpoint
   window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) {
@@ -126,7 +159,7 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
-    // (Stagger delays for sibling cards live in style.css)
+    // (Stagger delays for sibling cards live in global.css)
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 

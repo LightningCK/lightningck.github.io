@@ -1,0 +1,409 @@
+/* =========================================================
+   CKx Portfolio — portfolio.css
+   Styles only the Portfolio page uses (portfolio cards and the
+   PDF popup). Loaded after ../global.css, which has the colours,
+   fonts, nav, footer, intro header and centered heading.
+   ========================================================= */
+
+/* ---------- Section ---------- */
+.folio-section { padding-top: clamp(64px, 8vw, 112px); }
+
+.folio-wrap { max-width: calc(980px + 2 * var(--gutter)); }
+
+.folio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Card: one long row per portfolio ---------- */
+.folio__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: 14px clamp(14px, 2.5vw, 24px) 14px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.folio__card:hover,
+.folio__card:focus-within {
+  transform: translateY(-3px);
+  background: #171717;
+  border-color: var(--accent-2);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent-2) 12%, transparent),
+    0 22px 44px -26px color-mix(in srgb, var(--accent-2) 75%, transparent);
+}
+
+/* University emblem: square box on the left */
+.folio__preview {
+  width: clamp(104px, 16vw, 168px);
+  aspect-ratio: 1;
+  padding: clamp(10px, 1.6vw, 18px);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 30% 20%, #1d1d1d 0%, #101010 70%);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+}
+
+.folio__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s var(--ease);
+}
+.folio__card:hover .folio__logo { transform: scale(1.05); }
+
+/* Text */
+.folio__info { min-width: 0; }
+
+.folio__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.folio__uni {
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.folio__dept {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+}
+
+/* Result tags */
+.folio__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.folio__meta:empty { display: none; }
+
+/* Built from data-status in portfolio.js; --tag is the colour */
+.folio__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  white-space: nowrap;
+  color: var(--tag);
+  border: 1px solid color-mix(in srgb, var(--tag) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag) 10%, transparent);
+}
+
+.folio__tag svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.folio__tag--green { --tag: #4ade80; }
+.folio__tag--red   { --tag: #f87171; }
+.folio__tag--gray  { --tag: #a8a8a8; }
+.folio__tag--gold  { --tag: #fbbf24; }
+
+/* Button on the right; its ::after stretches over the whole card
+   so the entire card is clickable */
+.folio__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.folio__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+
+.folio__open:focus-visible { outline: none; }
+.folio__open:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.folio__arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 50%;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.folio__arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.folio__card:hover .folio__open,
+.folio__card:focus-within .folio__open { color: var(--text); }
+
+.folio__card:hover .folio__arrow,
+.folio__card:focus-within .folio__arrow {
+  color: #fff;
+  background: var(--accent-2);
+  transform: rotate(-45deg);
+}
+
+/* ---------- PDF popup ---------- */
+body.viewer-open { overflow: hidden; }
+
+.viewer {
+  width: min(1040px, calc(100vw - 32px));
+  max-width: none;
+  height: min(92vh, 1100px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.viewer::backdrop {
+  background: rgba(5, 5, 5, 0.86); /* no blur: it slows the popup down */
+}
+
+.viewer[open] { animation: viewer-in 0.35s var(--ease) both; }
+.viewer[open]::backdrop { animation: viewer-fade 0.35s var(--ease) both; }
+
+@keyframes viewer-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes viewer-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.viewer__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.viewer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 14px 14px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.viewer__titles { min-width: 0; }
+
+.viewer__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--accent-text);
+}
+
+.viewer__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.viewer__dept {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.viewer__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.viewer__btn,
+.viewer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  font-size: 0.8125rem;
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.viewer__btn { padding: 0 14px; }
+.viewer__close { width: 40px; }
+
+.viewer__btn svg,
+.viewer__close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.viewer__btn:hover,
+.viewer__close:hover,
+.viewer__btn:focus-visible,
+.viewer__close:focus-visible {
+  color: #fff;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.viewer__btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.viewer__body {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: clamp(14px, 3vw, 28px);
+  background: #0b0b0b;
+  outline: none;
+  overscroll-behavior: contain;
+}
+
+.viewer__status {
+  padding: 48px 16px;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.viewer__status[hidden] { display: none; }
+
+.viewer__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Each page keeps its shape before it is drawn (aspect-ratio set in JS) */
+.viewer__page {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  background: #161616;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.viewer__page canvas,
+.viewer__page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer__page-num {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+}
+
+/* Fallback when PDF.js can't load: the browser's own PDF viewer */
+.viewer__frame {
+  width: 100%;
+  height: 100%;
+  min-height: 70vh;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .folio__card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 12px;
+    gap: 14px;
+  }
+  .folio__preview { width: 96px; border-radius: 12px; }
+  .folio__meta { margin-top: 8px; }
+  .folio__open { position: static; }
+  .folio__cta { display: none; }
+  .folio__arrow { display: none; }
+
+  .viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+  }
+  .viewer__panel { border-radius: 0; border: 0; }
+  .viewer__head { padding: 10px 10px 10px 16px; }
+  .viewer__btn { width: 40px; padding: 0; }
+  .viewer__btn-text { display: none; }
+  .viewer__body { padding: 10px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .folio__card:hover,
+  .folio__card:focus-within { transform: none; }
+  .folio__card:hover .folio__logo { transform: none; }
+  .viewer[open],
+  .viewer[open]::backdrop { animation: none; }
+}

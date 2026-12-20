@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Syne:wght@600;700;800&amp;display=swap">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="global.css">
+  <script src="index.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +40,27 @@
         <li><a class="nav__link" href="#experience">Experience</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
+        <!-- Other pages -->
+        <li class="nav-drop" data-nav-drop>
+          <button class="nav-drop__button" type="button" aria-expanded="false" aria-controls="nav-drop-menu">
+            TCAS Guide
+            <svg class="nav-drop__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-drop__menu" id="nav-drop-menu">
+            <li>
+              <a class="nav-drop__item" href="https://lightningck.github.io/portfolio/">
+                <span class="nav-drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+                <span class="nav-drop__text"><span class="nav-drop__name">Portfolio</span><span class="nav-drop__desc">พอร์ตที่ใช้ยื่นจริง</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-drop__item" href="https://lightningck.github.io/interview/">
+                <span class="nav-drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4v4l5-4h7a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+                <span class="nav-drop__text"><span class="nav-drop__name">Interview</span><span class="nav-drop__desc">แนวคำถามสัมภาษณ์</span></span>
+              </a>
+            </li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
@@ -85,7 +106,7 @@
 
       <div class="hero__bottom">
         <p class="hero__name">CKx &mdash; Chogun</p>
-        <p class="hero__role">Highschool Student</p>
+        <p class="hero__role">Personal Portfolio</p>
       </div>
     </section>
 

@@ -1,7 +1,22 @@
 /* =========================================================
-   CKx Portfolio — style.css
-   Dark, editorial portfolio. Vanilla CSS, no frameworks.
+   CKx Portfolio — global.css
+   Shared by every page on lightningck.github.io.
+
+   PART 1: base — colours (CSS variables in :root), fonts, nav,
+           footer, labels, decorations, animations, plus the
+           main page sections (hero, about, skills, experience,
+           projects).
+   PART 2: pieces the subpages share (Main Page / page buttons
+           in the nav, intro header, centered section heading).
+
+   Each subpage then loads its own CSS for the rest
+   (interview/interview.css, portfolio/portfolio.css).
    ========================================================= */
+
+
+/* #########################################################
+   PART 1 — base + main page
+   ######################################################### */
 
 /* ---------- Design tokens ---------- */
 :root {
@@ -255,13 +270,21 @@ button {
     position: fixed;
     inset: 0;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center;
+    overflow-y: auto;
     gap: 8px;
     padding: var(--nav-h) var(--gutter) 40px;
     background: rgba(10, 10, 10, 0.97);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s var(--ease), visibility 0.3s;
+  }
+
+  /* A blurred header would trap the full-screen menu inside its own height */
+  body.nav-open .site-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: none;
   }
 
   .nav__links.is-open {
@@ -271,9 +294,143 @@ button {
 
   .nav__link {
     display: inline-block;
-    font-size: clamp(1.75rem, 9vw, 2.5rem);
+    font-size: clamp(1.5rem, 7.2vw, 2rem);
     color: var(--text);
   }
+}
+
+/* Dropdown button (main page): filled red so it stands out from the links */
+.nav-drop { position: relative; }
+
+.nav-drop__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  border: 1px solid var(--accent-2);
+  border-radius: 999px;
+  transition: box-shadow 0.3s var(--ease), filter 0.3s var(--ease);
+}
+.nav-drop__button:hover,
+.nav-drop.is-open .nav-drop__button {
+  filter: brightness(1.15);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 25%, transparent);
+}
+.nav-drop__button:focus-visible { border-radius: 999px; }
+
+.nav-drop svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-drop__chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+.nav-drop.is-open .nav-drop__chevron { transform: rotate(180deg); }
+
+.nav-drop__menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 272px;
+  padding: 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s var(--ease), transform 0.25s var(--ease), visibility 0.2s;
+}
+.nav-drop.is-open .nav-drop__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-drop__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+.nav-drop__item:hover,
+.nav-drop__item:focus-visible { background: #202020; }
+
+.nav-drop__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--accent-text);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.nav-drop__icon svg { width: 20px; height: 20px; }
+.nav-drop__item:hover .nav-drop__icon,
+.nav-drop__item:focus-visible .nav-drop__icon {
+  color: #fff;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.nav-drop__text { display: flex; flex-direction: column; line-height: 1.45; }
+.nav-drop__name { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--text); }
+.nav-drop__desc { font-size: 0.8125rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  /* Phone menu: big text like the links above, set apart by a thin line.
+     The red arrow opens the two pages underneath */
+  .nav-drop {
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-2);
+  }
+  .nav-drop__button {
+    gap: 14px;
+    padding: 6px 0;
+    font-size: clamp(1.5rem, 7.2vw, 2rem);
+    font-weight: 400;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .nav-drop__button:hover,
+  .nav-drop.is-open .nav-drop__button { filter: none; box-shadow: none; }
+  .nav-drop__chevron { width: 0.8em; height: 0.8em; color: var(--accent-text); }
+
+  .nav-drop__menu {
+    position: static;
+    display: none;
+    width: 100%;
+    margin-top: 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav-drop__item { gap: 16px; padding: 8px 0; }
+  .nav-drop__icon { width: 48px; height: 48px; }
+  .nav-drop__icon svg { width: 23px; height: 23px; }
+  .nav-drop__name { font-size: 1.1875rem; }
+  .nav-drop__desc { font-size: 0.9375rem; }
+  .nav-drop.is-open .nav-drop__menu { display: block; }
 }
 
 /* ---------- Hero banner ---------- */
@@ -918,11 +1075,13 @@ button {
 }
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  /* Two columns on wide screens; stacks and left-aligns below 960px
+     (see the media query after .back-to-top) so nothing ends up
+     half right-aligned when there isn't room side by side. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 40px;
-  flex-wrap: wrap;
 }
 
 .footer__name {
@@ -1019,6 +1178,12 @@ button {
 }
 .back-to-top:hover { color: var(--text); border-color: var(--accent-2); }
 
+@media (max-width: 960px) {
+  .footer { grid-template-columns: 1fr; gap: 36px; }
+  .footer__contact { align-items: flex-start; }
+  .socials { justify-content: flex-start; }
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;
@@ -1100,4 +1265,189 @@ button {
   .project:hover,
   .project:focus-within,
   .js .project.reveal.is-visible:hover { transform: none; }
+}
+
+
+/* #########################################################
+   PART 2 — shared by subpages (interview, portfolio)
+   ######################################################### */
+
+/* Lets <details> animate open/closed to its natural height
+   (supported in recent Chrome/Edge/Safari; others just open instantly) */
+:root { interpolate-size: allow-keywords; }
+
+/* ---------- Nav: Main Page button ---------- */
+@media (min-width: 761px) {
+  .nav__links { align-items: center; }
+}
+
+.nav__home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+/* Dark red sweep from the left, same as the rest of the site */
+.nav__home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+
+.nav__home svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav__home:hover,
+.nav__home:focus-visible { color: #fff; border-color: var(--accent-2); }
+.nav__home:hover::before,
+.nav__home:focus-visible::before { transform: scaleX(1); }
+.nav__home:hover svg { transform: translateX(-3px); }
+/* Arrow for links to other pages (↗) nudges up-right instead */
+.nav__home:hover .nav__home-go { transform: translate(2px, -2px); }
+
+/* Phone menu: the other-page link matches the big links above it,
+   set apart by a thin line and its arrow */
+@media (max-width: 760px) {
+  .nav__links li:has(> .nav__home) {
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-2);
+  }
+  .nav__links .nav__home {
+    gap: 14px;
+    padding: 6px 0;
+    font-size: clamp(1.5rem, 7.2vw, 2rem);
+    border: 0;
+    border-radius: 0;
+  }
+  .nav__links .nav__home::before { display: none; }
+  .nav__links .nav__home svg {
+    width: 0.75em;
+    height: 0.75em;
+    color: var(--accent-text);
+  }
+}
+
+/* Main Page button on the left of subpage navs */
+.nav__home--back {
+  position: relative;
+  z-index: 2; /* stays above the mobile menu overlay */
+  margin-right: auto;
+}
+
+@media (max-width: 760px) {
+  .nav__home.nav__home--back {
+    font-size: 0.875rem;
+    padding: 8px 14px;
+    margin-bottom: 0;
+  }
+}
+
+/* ---------- Intro (blog header) ---------- */
+.blog-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + clamp(48px, 8vw, 112px)) 0 clamp(56px, 8vw, 96px);
+  scroll-margin-top: 0;
+}
+
+.blog-hero .section__title { margin-bottom: clamp(24px, 4vw, 40px); }
+
+.blog-hero__intro {
+  max-width: 64ch;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.blog-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.blog-hero__meta li::before {
+  content: "// ";
+  color: var(--accent-text);
+}
+
+/* Decorations for this page */
+.deco-circle--iv-a {
+  width: 60vw; height: 60vw;
+  max-width: 900px; max-height: 900px;
+  right: -26vw; top: -16vw;
+}
+.deco-circle--iv-b {
+  width: 20vw; height: 20vw;
+  left: -8vw; bottom: 0;
+  border-color: var(--accent-line);
+}
+.deco-circle--iv-c {
+  width: 54vw; height: 54vw;
+  left: -30vw; top: 18%;
+  border-color: var(--accent-line);
+}
+.cross--iv { bottom: 40px; right: var(--gutter); }
+
+/* ---------- Centered heading: small pill + big title ---------- */
+.faq-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.faq-head__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+}
+
+.faq-head__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+
+.faq-head__title {
+  margin-bottom: 0;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  letter-spacing: -0.04em;
 }

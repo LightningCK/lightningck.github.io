@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Questions — CKx</title>
+  <meta name="description" content="Interview questions and recommended answers, written by CKx.">
+  <meta name="theme-color" content="#0e0e0e">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interview Questions — CKx">
+  <meta property="og:description" content="Interview questions and recommended answers, written by CKx.">
+  <meta property="og:url" content="https://lightningck.github.io/interview/">
+  <meta property="og:image" content="https://lightningck.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Syne:wght@600;700;800&amp;display=swap">
+
+  <!-- Shared site styles, then this page's own -->
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="interview.css">
+  <!-- Shared behaviour: nav, mobile menu, scroll reveal, Discord copy -->
+  <script src="../index.js" defer></script>
+  <!-- Filter, search and numbering for the question list -->
+  <script src="interview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__home nav__home--back" href="https://lightningck.github.io/">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Main Page
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__links" id="nav-menu">
+        <li><a class="nav__link" href="#top">Intro</a></li>
+        <li><a class="nav__link" href="#questions">Questions</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li>
+          <a class="nav__home" href="https://lightningck.github.io/portfolio/">
+            Portfolio
+            <svg class="nav__home-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ INTRO ============ -->
+    <section class="blog-hero" id="top" aria-labelledby="page-title">
+      <div class="deco-circle deco-circle--iv-a" aria-hidden="true"></div>
+      <div class="deco-circle deco-circle--iv-b" aria-hidden="true"></div>
+      <span class="cross cross--section-tl" aria-hidden="true"></span>
+      <span class="cross cross--iv" aria-hidden="true"></span>
+
+      <div class="container">
+        <p class="section__label"><span class="path">~/</span>interview</p>
+        <h1 class="section__title" id="page-title">Interview</h1>
+
+        <!-- TODO: intro paragraph -->
+        <p class="blog-hero__intro reveal">
+          ตัวอย่างคำถามสัมภาษณ์ที่รวบรวมจากการสัมภาษณ์จริง สามารถนำไปศึกษาหรือปรับใช้ได้เลยครับ
+        </p>
+
+        <ul class="blog-hero__meta reveal" aria-label="About this page">
+          <li>Written by Chinnapat Chaionkaew</li>
+        </ul>
+      </div>
+    </section>
+
+<!-- ============ QUESTIONS ============ -->
+    <section class="section faq-section" id="questions" aria-labelledby="questions-title">
+      <div class="deco-circle deco-circle--iv-c" aria-hidden="true"></div>
+
+      <div class="container faq-wrap">
+        <div class="faq-head reveal">
+          <p class="faq-head__pill"><span><span class="path">~/</span>questions</span><span class="faq-head__dot" aria-hidden="true"></span><span>FAQ</span></p>
+          <h2 class="section__title faq-head__title" id="questions-title">Interview Questions</h2>
+        </div>
+
+        <!-- Search + Sort (behaviour in interview.js) -->
+        <div class="faq-tools reveal">
+          <div class="faq-search">
+            <label class="visually-hidden" for="faq-search">Search questions</label>
+            <svg class="faq-search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="faq-search__input" type="search" id="faq-search" placeholder="ค้นหาคำถาม / Search questions" autocomplete="off" spellcheck="false">
+            <kbd class="faq-search__kbd" aria-hidden="true">/</kbd>
+            <button class="faq-search__clear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+
+          <!-- Sort: pick one major and/or one university (pills are made by interview.js) -->
+          <div class="faq-sort" data-faq-sort>
+            <button class="faq-sort__button" type="button" aria-expanded="false" aria-controls="faq-sort-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+              Sort
+            </button>
+            <div class="faq-sort__panel" id="faq-sort-panel" hidden>
+              <div class="faq-sort__group" role="group" aria-labelledby="faq-sort-major">
+                <p class="faq-sort__title" id="faq-sort-major">Major</p>
+                <div class="faq-sort__pills" data-sort-group="major"></div>
+              </div>
+              <div class="faq-sort__group" role="group" aria-labelledby="faq-sort-uni">
+                <p class="faq-sort__title" id="faq-sort-uni">University</p>
+                <div class="faq-sort__pills" data-sort-group="uni"></div>
+              </div>
+              <button class="faq-sort__clear" type="button" data-sort-clear hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                Clear filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="faq-status" data-faq-status aria-live="polite"></p>
+
+        <!-- Each question is one <li class="faq">. It has two separate tags (space-separated codes):
+             data-major = coe (วิศวะคอม), me (วิศวะเครื่องกล)
+             data-uni   = mu (มหิดล), ku (ม.เกษตร), cu (จุฬา), psu (มอ.), cmu (มช.)
+             e.g. data-major="coe me" data-uni="mu psu". Empty = no tag.
+             New codes: add them to MAJOR / UNI in interview.js.
+             "Questioned At" = one <li> (bullet) per place, written as "major university",
+             e.g. วิศวะคอม มหิดล. Use the exact names above: choosing both in Sort looks for that pair.
+             Numbers are recounted by interview.js, so order freely. -->
+        <ol class="faq-list reveal" data-faq-list>
+
+          <!-- ---------- Question 1 ---------- -->
+          <li class="faq" id="q1" data-major="coe me" data-uni="mu ku psu cmu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">1</span>
+                <span class="faq__main">
+                  <span class="faq__question">แนะนำตัวเองให้ฟังหน่อยครับ</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มหิดล</li>
+                  <li>วิศวะคอม มอ.</li>
+                  <li>วิศวะคอม มช.</li>
+                  <li>วิศวะเครื่องกล ม.เกษตร</li>
+                  <li>วิศวะเครื่องกล มอ.</li>
+                  <li>วิศวะเครื่องกล มช.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>การแนะนำตัวควรแนะนำตัวในสไตล์ของตัวเองเลย แต่ควรพูด ชื่อ-นามสกุล โรงเรียน โครงการ/สายการเรียน (กรณีอาจารย์จบมาจากโครงการ/สายการเรียนเดียวกันอาจคุยง่ายขึ้น)</p>
+                  <p>และส่วนสุดท้ายควรเลือกพูด จุดเริ่มต้น/เหตุผลที่ทำให้สนใจคณะนี้ หรือเป้าหมายของเราจากการเรียนคณะนี้ ควรเลือกพูดแค่บางหัวข้อ (จุดเริ่มต้น/เหตุผล/เป้าหมาย) หรือพูดให้กระชับที่สุด ไม่นานจนเกินไป (ส่วนตัวใช้เวลาประมาณนาทีกว่าๆ)</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 2 ---------- -->
+          <li class="faq" id="q2" data-major="me" data-uni="mu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">2</span>
+                <span class="faq__main">
+                  <span class="faq__question">Please Introduce Yourself in English</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะเครื่องกล มหิดล</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>ใช้บทแนะนำตัวเองภาษาไทยมาแปลงเป็นภาษาอังกฤษได้เลย คำศัพท์เพิ่มเติมที่ใช้ได้: [ม.6 - Grade 12, อาจารย์ - Professor]</p>
+                  <p>และกรณีตอบภาษาอังกฤษไม่ได้จริงๆ อย่าเงียบ ถ้าไม่เข้าใจคำถามให้ขอคำถามใหม่อีกรอบ ถ้าตอบเป็นภาษาอังกฤษไม่ได้ให้ขออนุญาตตอบเป็นภาษาไทย</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 3 ---------- -->
+          <li class="faq" id="q3" data-major="coe me" data-uni="mu ku psu cmu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">3</span>
+                <span class="faq__main">
+                  <span class="faq__question">เลือกอธิบาย 1 ผลงานให้อาจารย์ฟังหน่อยครับ / อธิบายว่าโครงงานไหนของเรามีความเกี่ยวข้องกับสาขาอย่างไร</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มหิดล</li>
+                  <li>วิศวะคอม มอ.</li>
+                  <li>วิศวะคอม มช.</li>
+                  <li>วิศวะเครื่องกล มหิดล</li>
+                  <li>วิศวะเครื่องกล ม.เกษตร</li>
+                  <li>วิศวะเครื่องกล มอ.</li>
+                  <li>วิศวะเครื่องกล มช.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>คำถามนี้จะเจอได้ 2 แบบคือผลงานที่ภูมิใจที่สุด กับ ผลงานที่เกี่ยวข้องกับสาขาที่เราเลือกและอยากนำเสนอให้อาจารย์ฟัง แต่ทั้ง 2 แบบก็ตอบในลักษณะเดียวกัน</p>
+                  <p>อย่างแรกกรณีเป็นผลงานที่ค่อนข้างมีความซับซ้อนเช่นโครงงาน ควรอธิบายภาพรวมผลงานให้อาจารย์เข้าใจคร่าวๆ ก่อน อาจจะเสริมที่มาของผลงานได้ จากนั้นก็ลงดีเทลว่าแต่ละส่วนทำงานยังไงตามสาขาที่เราสมัคร</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 4 ---------- -->
+          <li class="faq" id="q4" data-major="coe me" data-uni="mu ku cmu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">4</span>
+                <span class="faq__main">
+                  <span class="faq__question">คำถามวัดความรู้ทั่วไป</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มหิดล (ตอบคำถามปากเปล่า)</li>
+                  <li>วิศวะเครื่องกล มหิดล (สอนบนกระดาน)</li>
+                  <li>วิศวะเครื่องกล ม.เกษตร (ทำข้อสอบก่อนเข้าสัมภาษณ์)</li>
+                  <li>วิศวะเครื่องกล มช. (เขียนแสดงวิธีทำผ่านมีทออนไลน์)</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>อันนี้ต้องตอบคำถามตามความเข้าใจของตัวเองเลย แต่ส่วนมากคำถามจะเป็นเนื้อหา ม.ปลาย หรือความรู้ทั่วไปที่มีความเกี่ยวข้องกับสาขาอยู่แล้ว</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 5 ---------- -->
+          <li class="faq" id="q5" data-major="coe me" data-uni="ku psu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">5</span>
+                <span class="faq__main">
+                  <span class="faq__question">ทำไมถึงเลือกเรียนที่นี่ / ทำไมถึงไม่เลือกไป [มหาลัยอื่น]</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มอ.</li>
+                  <li>วิศวะเครื่องกล ม.เกษตร</li>
+                  <li>วิศวะเครื่องกล มอ.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>คำถามนี้ควรเรียบเรียงคำตอบเองเลย</p>
+                  <p>แนวคำตอบ: เพราะว่าที่นี่มีหลักสูตรที่ตรงกับความสนใจของผม / เคยมาเข้าค่ายของมหาลัยแล้วรู้สึกประทับใจ / มีรุ่นพี่ที่รู้จักอยู่ในคณะ ซึ่งรุ่นพี่ก็ได้ให้คำแนะนำว่าในสาขามีการเรียนการสอนอย่างไร ซึ่งตรงกับความสนใจของผม</p>
+                  <p>(ถ้าใช้คำตอบจากแนวคำตอบอย่าลืมไปขยายความให้ชัดเจนด้วย เช่น ตรงกับความสนใจอย่างไร)</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 6 ---------- -->
+          <li class="faq" id="q6" data-major="coe me" data-uni="ku psu cmu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">6</span>
+                <span class="faq__main">
+                  <span class="faq__question">ได้ยื่นสมัครที่อื่นไว้ไหม / ติดมหาลัยที่ไหนแล้วบ้าง</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มอ.</li>
+                  <li>วิศวะคอม มช.</li>
+                  <li>วิศวะเครื่องกล ม.เกษตร</li>
+                  <li>วิศวะเครื่องกล มอ.</li>
+                  <li>วิศวะเครื่องกล มช.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>ขึ้นอยู่กับแต่ละคนเลย แต่อย่าลืมบอกว่าทำไมเราถึงเลือกมหาลัยที่นี่เป็นอันดับ 1 หรือทำไมมหาลัยนี้มีความโดดเด่นกว่าที่อื่น</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 7 ---------- -->
+          <li class="faq" id="q7" data-major="me" data-uni="psu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">7</span>
+                <span class="faq__main">
+                  <span class="faq__question">ทำไมอาจารย์ถึงควรรับเรามาเรียนที่นี่</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะเครื่องกล มอ.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>บอกจุดเด่นที่สำคัญของเราไป</p>
+                  <p>แนวคำตอบ: ผมเป็นคนที่ชอบพยายามทำสิ่งใดสิ่งหนึ่งให้สำเร็จ (อาจจะยกตัวอย่างจากพอร์ตได้ เช่นการพัฒนาโครงงานจากตอนแรกที่ไม่ได้รางวัล ก็พัฒนาจนได้เหรียญทองในปีต่อมา) / ผมเป็นคนที่เรียนรู้ได้ไว มีพื้นฐานความรู้ในเรื่องต่างๆ จากการศึกษาหาความรู้ด้วยตัวเอง ซึ่งทำให้ผมเชื่อมั่นว่าผมจะสามารถเข้าใจเนื้อหาที่เรียนในมหาลัยได้เร็วยิ่งขึ้นครับ (อาจจะโดนเช็คเกลียวถามทดสอบความรู้)</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 8 ---------- -->
+          <li class="faq" id="q8" data-major="me" data-uni="psu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">8</span>
+                <span class="faq__main">
+                  <span class="faq__question">มองภาพตัวเองหลังเรียนจบยังไง / มีเป้าหมายทำอะไรต่อหลังเรียนจบ</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะเครื่องกล มอ.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>ให้บอกอาชีพ/เป้าหมายที่อยากทำ เพราะคณะนี้มีเนื้อหาหลักสูตรที่ตรงกับเป้าหมายของผม และคณะยังมีกิจกรรมอีกหลายอย่าง (ควรยกตัวอย่างกิจกรรม) ที่มอบทักษะต่างๆ ให้กับผม ซึ่งผมสามารถนำไปพัฒนาและใช้ต่อในเป้าหมายของผมได้ครับ</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 9 ---------- -->
+          <li class="faq" id="q9" data-major="me" data-uni="psu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">9</span>
+                <span class="faq__main">
+                  <span class="faq__question">คิดว่า AI จะมาแย่งงานเราไหม</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะเครื่องกล มอ.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>ควรตอบไปว่า AI เป็นเพียงเครื่องมือช่วยร่นเวลาการทำงานเท่านั้น ถ้าคณะที่สัมภาษณ์ยังจำเป็นต้องมีการตัดสินใจของมนุษย์หรือเป็นงานที่เกี่ยวกับความคิดสร้างสรรค์หรือการออกแบบ ก็สามารถอธิบายเพิ่มเติมได้</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- ---------- Question 10 ---------- -->
+          <li class="faq" id="q10" data-major="coe me" data-uni="mu psu cmu">
+            <details class="faq__item">
+              <summary class="faq__summary">
+                <span class="faq__num">10</span>
+                <span class="faq__main">
+                  <span class="faq__question">มีคำถามเพิ่มเติมไหม</span>
+                  <span class="faq__tags" aria-hidden="true"></span>
+                </span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq__body">
+                <p class="faq__answer-label">Questioned At</p>
+                <ul class="faq__asked">
+                  <li>วิศวะคอม มช.</li>
+                  <li>วิศวะเครื่องกล มหิดล</li>
+                  <li>วิศวะเครื่องกล มอ.</li>
+                </ul>
+                <p class="faq__answer-label">Recommended answer</p>
+                <div class="faq__answer">
+                  <p>ควรมีคำถามเพิ่มเติมที่เตรียมถามคณะไว้ เช่น ถ้าติดควรเตรียมเนื้อหาอะไรเป็นพิเศษก่อนเปิดภาคเรียนไหม, คำถามเกี่ยวกับทุน เป็นต้น</p>
+                  <p>และกรณีมีคำถามแต่เขาไม่ได้พูดถามว่ามีคำถามอะไรเพิ่มเติมไหม ให้พูดถามหลังอาจารย์ถามเสร็จได้เลย (ส่วนตัวไม่ได้เจอคำถามนี้แต่ก็ไม่ได้ถามอะไรไปเพิ่มเติม)</p>
+                </div>
+              </div>
+            </details>
+          </li>
+
+        </ol>
+
+        <div class="faq-empty" data-faq-empty hidden>
+          <p>No questions match your choice or search.</p>
+          <button class="faq-empty__reset" type="button" data-faq-reset>Clear filters</button>
+        </div>
+
+        <!-- Closing note + credits -->
+        <div class="faq-note">
+          <p class="faq-note__text" lang="th"><span>สุดท้ายแล้วตรงนี้เป็นแค่แนวคำตอบจากประสบการณ์จริงเท่านั้น ไม่ควรนำไปใช้ตามทั้งหมด แต่ควรปรับให้เหมาะสมเข้ากับบริบทของตัวเองและการสัมภาษณ์นะครับ</span></p>
+          <dl class="faq-note__credits">
+            <div>
+              <dt>Written by</dt>
+              <dd>Chinnapat Chaionkaew</dd>
+            </div>
+            <div>
+              <dt>Questions from</dt>
+              <dd>Chinnapat Chaionkaew <span>(Chogun)</span></dd>
+              <dd>Thanetpol Ziba <span>(Fa-if)</span></dd>
+              <dd>Chaiyaporn Ratchanee <span>(Kla)</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer">
+      <div class="footer__about">
+        <p class="footer__name">CKx</p>
+        <p class="footer__tagline">Learning in web, games, and everything in between.</p>
+        <p class="footer__copy">&copy; <span id="year">2026</span> Chinnapat Chaionkaew. All rights reserved.</p>
+      </div>
+
+      <div class="footer__contact">
+        <h2 class="footer__heading"><span class="path">~/</span>contact</h2>
+        <ul class="socials">
+          <li>
+            <a class="social" href="https://www.facebook.com/chinnapat.chogun" target="_blank" rel="noopener noreferrer" aria-label="Facebook (new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://www.instagram.com/ck.chogxn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://github.com/LightningCK" target="_blank" rel="noopener noreferrer" aria-label="GitHub (new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+          </li>
+          <li>
+            <button class="social social--discord" type="button" data-copy="lightningck" aria-label="Copy my Discord username">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 4.5 9 5.6a14 14 0 0 1 6 0l.5-1.1a16 16 0 0 1 4.2 1.4c2.2 3.3 3.1 6.9 2.8 11a16 16 0 0 1-5 2.6l-1.1-1.8m-8.8 0L6.5 19.5a16 16 0 0 1-5-2.6c-.3-4.1.6-7.7 2.8-11a16 16 0 0 1 4.2-1.4z"/><path d="M6.8 16.2c3.3 1.6 7.1 1.6 10.4 0"/><circle cx="9" cy="12.5" r="1.3" class="fill-current"/><circle cx="15" cy="12.5" r="1.3" class="fill-current"/></svg>
+              <span class="social__label">lightningck</span>
+              <svg class="social__copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            </button>
+          </li>
+        </ul>
+        <a class="back-to-top" href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

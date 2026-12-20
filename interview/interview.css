@@ -1,0 +1,547 @@
+/* =========================================================
+   CKx Portfolio — interview.css
+   Styles only the Interview page uses (question list, filter,
+   search). Loaded after ../global.css, which has the colours,
+   fonts, nav, footer and the parts shared with other pages.
+   ========================================================= */
+
+/* ---------- Questions (FAQ list) ---------- */
+.faq-section { padding-top: clamp(64px, 8vw, 112px); }
+
+.faq-wrap { max-width: calc(920px + 2 * var(--gutter)); }
+
+/* "Interview Questions" is 3 letters longer than the old "Common Questions";
+   85% of the shared size keeps the heading the same width */
+@media (min-width: 641px) {
+  .faq-section .faq-head__title { font-size: clamp(1.9rem, 5.1vw, 3.825rem); }
+}
+
+/* ---------- Search bar + Sort ---------- */
+.faq-tools {
+  position: relative;
+  z-index: 5; /* keep the dropdown above the list */
+  display: flex;
+  gap: 10px;
+}
+
+/* Shared box look for the Sort button and search field */
+.faq-sort__button,
+.faq-search {
+  height: 52px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.faq-sort__button:hover,
+.faq-search:hover { border-color: var(--line-2); }
+
+/* Sort button */
+.faq-sort__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 0 16px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.faq-sort svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.faq-sort__button[aria-expanded="true"],
+.faq-sort__button.has-choice { border-color: var(--accent-2); }
+.faq-sort__button[aria-expanded="true"] { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 16%, transparent); }
+.faq-sort__button.has-choice svg { color: var(--accent-text); }
+
+/* Panel: opens under the button, lined up with the right edge of the bar */
+.faq-sort__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(100%, 460px);
+  padding: 18px 20px 20px;
+  background: #151515;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.85);
+  animation: faq-menu-in 0.22s var(--ease) both;
+}
+.faq-sort__panel[hidden] { display: none; }
+
+@keyframes faq-menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.faq-sort__group + .faq-sort__group {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+
+.faq-sort__title {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #b8b8b8;
+}
+
+.faq-sort__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Shaped like the tags on the questions, with light text so they stand out on the dark panel */
+.faq-sort__pill {
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--text);
+  background: #262626;
+  border: 1px solid #5a5a5a;
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.faq-sort__pill.is-none { color: #a0a0a0; background: transparent; border-style: dashed; }
+.faq-sort__pill:hover { color: #fff; border-color: var(--accent-text); }
+.faq-sort__pill[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent-2);
+  border: 1px solid var(--accent-text);
+}
+
+.faq-sort__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 9px 16px;
+  font-size: 0.875rem;
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.faq-sort__clear[hidden] { display: none; }
+.faq-sort__clear svg { width: 14px; height: 14px; }
+.faq-sort__clear:hover { background: #202020; border-color: var(--muted); }
+.faq-sort__pill:focus-visible,
+.faq-sort__clear:focus-visible { border-radius: 999px; }
+
+/* Search field */
+.faq-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 9px 0 16px;
+}
+
+.faq-search:focus-within {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 16%, transparent);
+}
+
+.faq-search__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.faq-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+.faq-search__input { text-overflow: ellipsis; }
+.faq-search__input::placeholder { color: var(--muted); opacity: 1; }
+.faq-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.faq-search__kbd {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+}
+.faq-search.has-value .faq-search__kbd { display: none; }
+
+.faq-search__clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.faq-search__clear[hidden] { display: none; }
+.faq-search__clear svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.faq-search__clear:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+
+/* "Showing 3 of 9 questions" */
+.faq-status {
+  margin: 14px 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.faq-status strong { color: var(--text); font-weight: 500; }
+
+/* ---------- Question rows ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.faq[hidden] { display: none; }
+
+/* Appear animation when filters change */
+.faq.is-entering {
+  animation: faq-in 0.4s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 35ms);
+}
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.faq__item {
+  position: relative;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.faq__item:hover { border-color: var(--line-2); }
+
+/* Open: glossy accent ring (dark-theme take on the reference's rainbow rim) */
+.faq__item::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    120deg,
+    var(--accent-2) 0%,
+    rgba(255, 255, 255, 0.55) 28%,
+    var(--accent) 52%,
+    color-mix(in srgb, var(--accent-2) 60%, #fff) 78%,
+    var(--accent-2) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.faq__item[open] {
+  background: #171717;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent-2) 12%, transparent),
+    0 20px 40px -24px color-mix(in srgb, var(--accent-2) 70%, transparent);
+}
+.faq__item[open]::before { opacity: 1; }
+
+.faq__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 11px 10px 14px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 18px;
+}
+.faq__summary::-webkit-details-marker { display: none; }
+.faq__summary::marker { content: ""; }
+.faq__summary:focus-visible { outline-offset: -3px; border-radius: 18px; }
+
+/* Small square number badge */
+.faq__num {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  transition: color 0.3s, border-color 0.3s;
+}
+.faq__item[open] .faq__num { color: var(--text); border-color: var(--accent-line); }
+
+.faq__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.faq__question {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Tags on the rows are hidden (Sort still uses them). To show them, change "none" to "flex" */
+.faq__tags {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.faq__tag {
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--accent-text);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+}
+
+/* Round toggle: filled light "+" when closed, outlined accent "×" when open */
+.faq-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--bg);
+  background: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.faq-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.faq__summary:hover .faq-toggle {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #fff;
+}
+
+.faq__item[open] .faq-toggle {
+  background: transparent;
+  border-color: var(--accent-2);
+  color: var(--text);
+  transform: rotate(45deg);
+}
+
+/* Smooth height animation (where supported) */
+.faq__item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s var(--ease),
+    content-visibility 0.4s var(--ease) allow-discrete;
+}
+.faq__item[open]::details-content { block-size: auto; }
+
+/* Answer area: lines up with the question text */
+.faq__body {
+  padding: 2px 24px 20px calc(14px + 26px + 14px);
+  max-width: calc(68ch + 54px);
+}
+.faq__item[open] .faq__body { animation: faq-body-in 0.4s var(--ease) both; }
+@keyframes faq-body-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.faq__context-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.faq__context {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.faq__answer-label {
+  padding-top: 14px;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* "Questioned At" list */
+.faq__asked { margin-bottom: 16px; }
+.faq__asked li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.faq__asked li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.faq__answer p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+.faq__answer p + p { margin-top: 10px; }
+
+/* Empty state */
+.faq-empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line-2);
+  border-radius: 18px;
+}
+.faq-empty[hidden] { display: none; }
+
+.faq-empty__reset {
+  margin-top: 14px;
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.faq-empty__reset:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+
+/* ---------- Closing note + credits ---------- */
+.faq-note {
+  margin-top: clamp(48px, 7vw, 80px);
+  text-align: center;
+}
+
+.faq-note__text {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.9;
+  text-wrap: balance;
+}
+/* Break lines between phrases, not in the middle of one */
+.faq-note__text span { display: inline-block; }
+
+.faq-note__credits {
+  display: flex;
+  justify-content: center;
+  gap: 24px clamp(40px, 8vw, 88px);
+  width: fit-content;
+  margin: 32px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-2);
+  text-align: left;
+}
+
+.faq-note__credits dt {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-text);
+}
+.faq-note__credits dd { font-size: 0.9375rem; line-height: 1.8; }
+.faq-note__credits dd span { color: var(--muted); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .faq-sort__button { padding: 0 16px 0 13px; gap: 8px; }
+  .faq-search__kbd { display: none; }
+
+  .faq__summary { gap: 10px; padding: 10px 9px 10px 11px; }
+  .faq__question { flex-basis: 100%; font-size: 0.9375rem; }
+  .faq__tags { margin-left: 0; }
+  .faq__body { padding: 2px 16px 18px 16px; }
+
+  .faq-note__credits { flex-direction: column; align-items: center; text-align: center; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .faq__item::details-content { transition: none; }
+  .faq__item[open] .faq__body,
+  .faq.is-entering,
+  .faq-sort__panel { animation: none; }
+}
