@@ -23,7 +23,7 @@ Portfolio for Computer Engineering at
 - จุฬาลงกรณ์มหาวิทยาลัย
 - มหาวิทยาลัยสงขลานครินทร์
 
-Interview for Computer Engineering and Mechanical Engineering at
+Interview Questions for Computer Engineering and Mechanical Engineering at
 - มหาวิทยาลัยมหิดล
 - มหาวิทยาลัยเกษตรศาสตร์
 - มหาวิทยาลัยสงขลานครินทร์
